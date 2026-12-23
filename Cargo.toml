@@ -1,0 +1,35 @@
+[package]
+name = "rust-kv"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "A persistent, crash-safe LSM-tree key-value storage engine"
+license = "MIT"
+readme = "README.md"
+publish = false
+
+[dependencies]
+crc32fast = "1"
+crossbeam-skiplist = "0.1"
+
+[dev-dependencies]
+proptest = "1"
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lib]
+bench = false
+
+[[bench]]
+name = "throughput"
+harness = false
+
+[profile.release]
+debug = 1
+
+# The crash matrix runs thousands of recoveries; optimise it but keep assertions.
+[profile.test]
+opt-level = 1
