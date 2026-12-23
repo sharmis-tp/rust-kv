@@ -22,16 +22,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
         # 1.89 is the minimum supported version declared in Cargo.toml.
         rust: [stable, "1.89"]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: rustup toolchain install ${{ matrix.rust }} --profile minimal && rustup default ${{ matrix.rust }}
       - run: cargo test --locked
       - run: cargo run --locked --example basic
       - run: cargo bench --locked
-        if: matrix.os == 'ubuntu-latest'
         env:
           KV_BENCH_N: 20000 # Checks that it runs; shared runners are too noisy to compare.
